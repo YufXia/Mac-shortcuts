@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows → macOS 快捷键对照表 | YufXia</title>
+<style>
+  :root {
+    --bg: #fafafa;
+    --card-bg: #ffffff;
+    --border: #e5e5e7;
+    --text: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --accent: #0071e3;
+    --accent-light: rgba(0, 113, 227, 0.08);
+    --key-bg: #f5f5f7;
+    --key-border: #d2d2d7;
+    --key-text: #1d1d1f;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-hover: 0 4px 12px rgba(0,0,0,0.08);
+    --transition: 0.2s ease;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e;
+      --card-bg: #2c2c2e;
+      --border: #3a3a3c;
+      --text: #f5f5f7;
+      --text-secondary: #98989d;
+      --accent: #2997ff;
+      --accent-light: rgba(41, 151, 255, 0.12);
+      --key-bg: #3a3a3c;
+      --key-border: #545458;
+      --key-text: #f5f5f7;
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 48px 0 36px;
+  }
+  .header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    color: var(--text-secondary);
+    font-size: 16px;
+  }
+
+  /* Key styling */
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 26px;
+    padding: 0 7px;
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    font-family: 'SF Mono', 'Fira Code', 'Menlo', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--key-text);
+    box-shadow: 0 1px 0 var(--key-border);
+    white-space: nowrap;
+  }
+  kbd.win { background: #e8f0fe; border-color: #a8c8fa; color: #174ea6; }
+  kbd.mac { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+
+  .key-combo {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .key-plus {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0 1px;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 32px;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon {
+    font-size: 24px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead th {
+    background: var(--accent-light);
+    color: var(--text);
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 18px;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td {
+    padding: 12px 18px;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    font-size: 14px;
+    vertical-align: middle;
+  }
+  @media (prefers-color-scheme: dark) {
+    tbody td { border-bottom-color: rgba(255,255,255,0.04); }
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--accent-light); }
+  td:first-child { min-width: 160px; }
+  td:nth-child(2) { min-width: 160px; }
+  td:nth-child(3) { font-size: 13px; color: var(--text-secondary); }
+
+  .section-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 8px;
+  }
+  .label-win { background: rgba(23, 78, 166, 0.1); color: #174ea6; }
+  .label-mac { background: var(--accent-light); color: var(--accent); }
+
+  /* Quick reference strip */
+  .quick-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .quick-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+  .quick-item:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
+  .quick-item .label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .quick-item .keys {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* Tips */
+  .tips {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+  }
+  .tips h3 { font-size: 16px; margin-bottom: 12px; }
+  .tips ul { padding-left: 18px; }
+  .tips li { font-size: 14px; color: var(--text-secondary); margin-bottom: 6px; }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    .header { padding: 32px 0 24px; }
+    .header h1 { font-size: 26px; }
+    table { font-size: 12px; }
+    td { padding: 10px 12px; }
+    td:first-child, td:nth-child(2) { min-width: auto; }
+    .quick-strip { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- Header -->
+<div class="header">
+  <h1>⌨️ Windows → macOS 快捷键对照表</h1>
+  <p class="subtitle">从 Windows 切换到 Mac？这些快捷键帮你无缝过渡</p>
+</div>
+
+<!-- Quick Strip -->
+<div class="quick-strip">
+  <div class="quick-item">
+    <div class="label">复制 / 粘贴</div>
+    <div class="keys"><kbd class="mac">⌘ C</kbd> / <kbd class="mac">⌘ V</kbd></div>
+  </div>
+  <div class="quick-item">
+    <div class="label">剪切</div>
+    <div class="keys"><kbd class="mac">⌘ ⌥ V</kbd> (<u>移动</u>式剪切)</div>
+  </div>
+  <div class="quick-item">
+    <div class="label">撤销 / 重做</div>
+    <div class="keys"><kbd class="mac">⌘ Z</kbd> / <kbd class="mac">⌘ ⇧ Z</kbd></div>
+  </div>
+  <div class="quick-item">
+    <div class="label">全选</div>
+    <div class="keys"><kbd class="mac">⌘ A</kbd></div>
+  </div>
+  <div class="quick-item">
+    <div class="label">保存</div>
+    <div class="keys"><kbd class="mac">⌘ S</kbd></div>
+  </div>
+  <div class="quick-item">
+    <div class="label">查找</div>
+    <div class="keys"><kbd class="mac">⌘ F</kbd></div>
+  </div>
+  <div class="quick-item">
+    <div class="label">切换应用</div>
+    <div class="keys"><kbd class="mac">⌘ ⇥</kbd></div>
+  </div>
+  <div class="quick-item">
+    <div class="label">截图</div>
+    <div class="keys"><kbd class="mac">⌘ ⇧ 3/4/5</kbd></div>
+  </div>
+</div>
+
+<!-- 1. 核心差异 -->
+<div class="section">
+  <div class="section-title"><span class="icon">🔑</span> 核心键位差异</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>Windows 键</th><th>macOS 键</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><kbd class="win">Ctrl</kbd></td>
+          <td><kbd class="mac">⌘ Command</kbd></td>
+          <td><strong>最核心的变化！</strong>几乎所有 Ctrl+? 都变成 ⌘+?</td>
+        </tr>
+        <tr>
+          <td><kbd class="win">Win</kbd> (开始菜单)</td>
+          <td><kbd class="mac">⌘</kbd> 无直接对应</td>
+          <td>macOS 无开始菜单概念，用 Spotlight / 程序坞</td>
+        </tr>
+        <tr>
+          <td><kbd class="win">Alt</kbd></td>
+          <td><kbd class="mac">⌥ Option</kbd></td>
+          <td>输入特殊字符、更多菜单选项</td>
+        </tr>
+        <tr>
+          <td><kbd class="win">Backspace</kbd></td>
+          <td><kbd class="mac">delete</kbd></td>
+          <td>macOS 名叫 delete，实际是退格</td>
+        </tr>
+        <tr>
+          <td><kbd class="win">Delete</kbd> (前删)</td>
+          <td><kbd class="mac">fn + delete</kbd></td>
+          <td>按住 fn 再按 delete = 向前删除</td>
+        </tr>
+        <tr>
+          <td><kbd class="win">Enter</kbd></td>
+          <td><kbd class="mac">return</kbd> / <kbd class="mac">enter</kbd></td>
+          <td>功能一样，名字不同</td>
+        </tr>
+        <tr>
+          <td><kbd class="win">Ctrl + Alt + Del</kbd></td>
+          <td><kbd class="mac">⌘ ⌥ esc</kbd></td>
+          <td>强制退出应用</td>
+        </tr>
+        <tr>
+          <td><kbd class="win">Print Screen</kbd></td>
+          <td><kbd class="mac">⌘ ⇧ 3/4/5</kbd></td>
+          <td>截图（全屏 / 区域 / 工具栏）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 2. 通用操作 -->
+<div class="section">
+  <div class="section-title"><span class="icon">📋</span> 通用操作对照</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>操作</th><th>Windows</th><th>macOS</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>复制</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>C</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>C</kbd></span></td></tr>
+        <tr><td>粘贴</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>V</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>V</kbd></span></td></tr>
+        <tr><td>剪切</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>X</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>C</kbd> 复制，</span><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⌥</kbd><span class="key-plus">+</span><kbd>V</kbd> 移动</span></td></tr>
+        <tr><td>撤销</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>Z</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>Z</kbd></span></td></tr>
+        <tr><td>重做</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>Y</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>Z</kbd></span></td></tr>
+        <tr><td>全选</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>A</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>A</kbd></span></td></tr>
+        <tr><td>保存</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>S</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>S</kbd></span></td></tr>
+        <tr><td>查找</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>F</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>F</kbd></span></td></tr>
+        <tr><td>打印</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>P</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>P</kbd></span></td></tr>
+        <tr><td>刷新</td><td><span class="key-combo"><kbd>F5</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>R</kbd></span></td></tr>
+        <tr><td>强制刷新</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>F5</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>R</kbd></span></td></tr>
+        <tr><td>退出应用</td><td><span class="key-combo"><kbd class="win">Alt</kbd><span class="key-plus">+</span><kbd>F4</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>Q</kbd></span></td></tr>
+        <tr><td>关闭窗口</td><td><span class="key-combo"><kbd class="win">Alt</kbd><span class="key-plus">+</span><kbd>F4</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>W</kbd></span></td></tr>
+        <tr><td>隐藏应用</td><td>—</td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>H</kbd></span></td></tr>
+        <tr><td>新建窗口</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>N</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>N</kbd></span></td></tr>
+        <tr><td>新建标签</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>T</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>T</kbd></span></td></tr>
+        <tr><td>打开文件</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>O</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>O</kbd></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 3. 系统快捷键 -->
+<div class="section">
+  <div class="section-title"><span class="icon">🖥️</span> 系统操作对照</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>操作</th><th>Windows</th><th>macOS</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>切换应用</td><td><span class="key-combo"><kbd class="win">Alt</kbd><span class="key-plus">+</span><kbd>Tab</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⇥</kbd></span></td></tr>
+        <tr><td>同应用窗口切换</td><td>—</td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>`</kbd></span> (反引号)</td></tr>
+        <tr><td>锁屏</td><td><span class="key-combo"><kbd class="win">Win</kbd><span class="key-plus">+</span><kbd>L</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌃</kbd><span class="key-plus">+</span><kbd>⌘</kbd><span class="key-plus">+</span><kbd>Q</kbd></span></td></tr>
+        <tr><td>强制退出</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>Alt</kbd><span class="key-plus">+</span><kbd>Del</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⌥</kbd><span class="key-plus">+</span><kbd>esc</kbd></span></td></tr>
+        <tr><td>全局搜索</td><td><span class="key-combo"><kbd class="win">Win</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>Space</kbd></span> (Spotlight)</td></tr>
+        <tr><td>文件管理器</td><td><span class="key-combo"><kbd class="win">Win</kbd><span class="key-plus">+</span><kbd>E</kbd></span></td><td><span class="key-combo">Finder 始终开着 / <kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⌥</kbd><span class="key-plus">+</span><kbd>Space</kbd></span></td></tr>
+        <tr><td>最小化窗口</td><td><span class="key-combo"><kbd class="win">Win</kbd><span class="key-plus">+</span><kbd>↓</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>M</kbd></span></td></tr>
+        <tr><td>全屏</td><td><span class="key-combo"><kbd class="win">Win</kbd><span class="key-plus">+</span><kbd>↑</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌃</kbd><span class="key-plus">+</span><kbd>⌘</kbd><span class="key-plus">+</span><kbd>F</kbd></span> / 点绿色按钮</td></tr>
+        <tr><td>窗口靠左/右</td><td><span class="key-combo"><kbd class="win">Win</kbd><span class="key-plus">+</span><kbd>←</kbd>/<kbd>→</kbd></span></td><td>macOS 原生不支持 ⚠️ (推荐 <a href="https://rectangleapp.com" target="_blank">Rectangle</a>)</td></tr>
+        <tr><td>显示桌面</td><td><span class="key-combo"><kbd class="win">Win</kbd><span class="key-plus">+</span><kbd>D</kbd></span></td><td><span class="key-combo"><kbd>F11</kbd></span> 或触控板张开五指</td></tr>
+        <tr><td>emoji 面板</td><td><span class="key-combo"><kbd class="win">Win</kbd><span class="key-plus">+</span><kbd>.</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌃</kbd><span class="key-plus">+</span><kbd>⌘</kbd><span class="key-plus">+</span><kbd>Space</kbd></span></td></tr>
+        <tr><td>系统设置</td><td><span class="key-combo"><kbd class="win">Win</kbd><span class="key-plus">+</span><kbd>I</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>,</kbd></span> (在应用内打开偏好)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 4. 文本编辑 -->
+<div class="section">
+  <div class="section-title"><span class="icon">📝</span> 文本编辑</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>操作</th><th>Windows</th><th>macOS</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>光标到行首/尾</td><td><span class="key-combo"><kbd>Home</kbd>/<kbd>End</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>←</kbd>/<kbd>→</kbd></span></td></tr>
+        <tr><td>光标到文首/尾</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>Home</kbd>/<kbd>End</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>↑</kbd>/<kbd>↓</kbd></span></td></tr>
+        <tr><td>按词跳转</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>←</kbd>/<kbd>→</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌥</kbd><span class="key-plus">+</span><kbd>←</kbd>/<kbd>→</kbd></span></td></tr>
+        <tr><td>选中到行尾</td><td><span class="key-combo"><kbd class="win">Shift</kbd><span class="key-plus">+</span><kbd>End</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>→</kbd></span></td></tr>
+        <tr><td>选中到行首</td><td><span class="key-combo"><kbd class="win">Shift</kbd><span class="key-plus">+</span><kbd>Home</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>←</kbd></span></td></tr>
+        <tr><td>选中整词</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>Shift</kbd><span class="key-plus">+</span><kbd>←</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌥</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>←</kbd><span class="key-plus">/</span><kbd>→</kbd></span></td></tr>
+        <tr><td>向前删除</td><td><span class="key-combo"><kbd>Delete</kbd></span></td><td><span class="key-combo"><kbd>fn</kbd><span class="key-plus">+</span><kbd>delete</kbd></span></td></tr>
+        <tr><td>向后删整词</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>Backspace</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌥</kbd><span class="key-plus">+</span><kbd>delete</kbd></span></td></tr>
+        <tr><td>复制格式</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>Shift</kbd><span class="key-plus">+</span><kbd>C</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⌥</kbd><span class="key-plus">+</span><kbd>C</kbd></span></td></tr>
+        <tr><td>粘贴格式</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>Shift</kbd><span class="key-plus">+</span><kbd>V</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⌥</kbd><span class="key-plus">+</span><kbd>V</kbd></span></td></tr>
+        <tr><td>纯文本粘贴</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>Shift</kbd><span class="key-plus">+</span><kbd>V</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⌥</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>V</kbd></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 5. 浏览器 -->
+<div class="section">
+  <div class="section-title"><span class="icon">🌐</span> 浏览器 (Safari / Chrome)</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>操作</th><th>Windows</th><th>macOS</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>地址栏聚焦</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>L</kbd> / <kbd>F6</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>L</kbd></span></td></tr>
+        <tr><td>打开新标签</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>T</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>T</kbd></span></td></tr>
+        <tr><td>关闭标签</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>W</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>W</kbd></span></td></tr>
+        <tr><td>恢复关闭标签</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>Shift</kbd><span class="key-plus">+</span><kbd>T</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>T</kbd></span></td></tr>
+        <tr><td>切换标签</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>1</kbd>~<kbd>9</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>1</kbd>~<kbd>9</kbd></span></td></tr>
+        <tr><td>历史记录</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>H</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>Y</kbd></span></td></tr>
+        <tr><td>下载</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>J</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⌥</kbd><span class="key-plus">+</span><kbd>L</kbd></span></td></tr>
+        <tr><td>缩放页面</td><td><span class="key-combo"><kbd class="win">Ctrl</kbd><span class="key-plus">+</span><kbd>+</kbd>/<kbd>-</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>+</kbd>/<kbd>-</kbd></span></td></tr>
+        <tr><td>开发者工具</td><td><span class="key-combo"><kbd>F12</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⌥</kbd><span class="key-plus">+</span><kbd>I</kbd></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 6. 截图 -->
+<div class="section">
+  <div class="section-title"><span class="icon">📸</span> 截图对照</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>操作</th><th>Windows</th><th>macOS</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>全屏截图</td><td><span class="key-combo"><kbd>PrtSc</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>3</kbd></span></td></tr>
+        <tr><td>区域截图</td><td><span class="key-combo"><kbd class="win">Win</kbd><span class="key-plus">+</span><kbd>Shift</kbd><span class="key-plus">+</span><kbd>S</kbd></span></td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>4</kbd></span></td></tr>
+        <tr><td>窗口截图</td><td>—</td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>4</kbd> → 按<kbd>Space</kbd></span></td></tr>
+        <tr><td>截图工具栏</td><td>—</td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>5</kbd></span></td></tr>
+        <tr><td>截屏到剪贴板</td><td>—</td><td>上述快捷键 + <kbd class="mac">⌃</kbd></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 7. Finder -->
+<div class="section">
+  <div class="section-title"><span class="icon">📁</span> Finder（文件管理器）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>操作</th><th>快捷键</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>复制文件</td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>C</kbd> → <kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>V</kbd></span></td><td>同 Windows</td></tr>
+        <tr><td>移动文件</td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>C</kbd> → <kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⌥</kbd><span class="key-plus">+</span><kbd>V</kbd></span></td><td>⚠️ 不是 ⌘+X！</td></tr>
+        <tr><td>新建文件夹</td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>N</kbd></span></td><td></td></tr>
+        <tr><td>删除文件</td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>delete</kbd></span></td><td>移到废纸篓</td></tr>
+        <tr><td>永久删除</td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⌥</kbd><span class="key-plus">+</span><kbd>delete</kbd></span></td><td>跳过废纸篓</td></tr>
+        <tr><td>重命名</td><td><span class="key-combo"><kbd>return</kbd></span></td><td>不是 F2！</td></tr>
+        <tr><td>预览文件</td><td><span class="key-combo"><kbd>Space</kbd></span></td><td>快速预览 (Quick Look)</td></tr>
+        <tr><td>显示隐藏文件</td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>.</kbd></span></td><td>显示 . 开头的文件</td></tr>
+        <tr><td>前往文件夹</td><td><span class="key-combo"><kbd class="mac">⌘</kbd><span class="key-plus">+</span><kbd>⇧</kbd><span class="key-plus">+</span><kbd>G</kbd></span></td><td>输入路径跳转</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Tips -->
+<div class="tips">
+  <h3>💡 Windows → macOS 适应小贴士</h3>
+  <ul>
+    <li><strong>核心记忆法</strong>：把 <kbd>Ctrl</kbd> 换成 <kbd>⌘ Command</kbd>，80% 的快捷键就搞定了</li>
+    <li><strong>剪切文件？</strong>macOS Finder 没有「剪切」快捷键。用 <kbd>⌘ C</kbd> 复制 → <kbd>⌘ ⌥ V</kbd> 移动</li>
+    <li><strong>分屏？</strong>macOS 原生分屏弱。强烈推荐装 <a href="https://rectangleapp.com" target="_blank">Rectangle</a>（免费），恢复 Win+←/→ 的窗口贴靠习惯</li>
+    <li><strong>重命名？</strong>在 Finder 里按 <kbd>return</kbd> 而不是 <kbd>F2</kbd></li>
+    <li><strong>Home/End 去哪了？</strong>用 <kbd>⌘ ←/→</kbd> 代替</li>
+    <li><strong>Spotlight 是神器</strong>：<kbd>⌘ Space</kbd> 可以快速搜索文件、打开应用、计算器、查汇率……一切</li>
+    <li><strong>触控板手势</strong>是 macOS 的灵魂，花 10 分钟去「系统设置 → 触控板」看看动画演示</li>
+  </ul>
+</div>
+
+<div style="text-align: center; padding: 36px 0 48px; color: var(--text-secondary); font-size: 13px;">
+  Generated by Hermes Agent · 2026 · 参考自知乎 / macOS 官方文档
+</div>
+
+</div>
+
+</body>
+</html>
